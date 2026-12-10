@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
 <meta name="description" content="Единый сайт: тёмная стеклянная система, палитры Editions, WebGL-сцена, конструктор демо и каталог работ.">
 <meta name="theme-color" content="#051daa">
@@ -674,6 +674,118 @@ nav.top a{transition:color .2s,--sweep .8s var(--ease)}
 .pv.on{animation-duration:1.1s!important}
 .pv.on>*{animation-duration:1s!important}
 @media(max-width:760px){.problem-grid{grid-template-columns:1fr}}
+
+/* ============================================================
+   АДАПТИВНОСТЬ: экраны от 280px до ультрашироких + сенсорные
+   ============================================================ */
+html,body{max-width:100%}
+img,video,canvas,svg{max-width:100%}
+h1,h2,h3,p,li{overflow-wrap:break-word}
+
+/* телефоны */
+@media(max-width:520px){
+  :root{--pad:clamp(14px,4.4vw,20px);--r:18px}
+  .hin{height:58px;gap:8px}
+  .logo{padding:7px 11px;font-size:13px}
+  .logo i{width:18px;height:18px;border-radius:6px}
+  .hin>.btn{padding:9px 12px;font-size:12px;min-height:44px}
+  .hero h1{font-size:clamp(40px,12.5vw,58px);margin:14px 0 24px;max-width:none}
+  .hero h1 em{-webkit-text-stroke-width:1.5px}
+  .hero .lead{font-size:14px}
+  .hero .cta{gap:8px;margin-top:24px}
+  .hero .cta .btn{flex:1 1 100%;min-height:48px}
+  .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
+  .facts b{font-size:26px}
+  .scroll-cue{margin-top:24px;font-size:9px}
+  section.chapter{padding:60px 0}
+  .chapter__head h2{font-size:clamp(30px,9vw,44px)}
+  .chapter__head p{font-size:13px}
+  .problem-card{min-height:280px;padding:20px}
+  .problem-card b{font-size:46px}
+  .problem-card h3{font-size:24px}
+  .interlude{min-height:clamp(480px,120vw,700px)}
+  .interlude h2{font-size:clamp(40px,11vw,60px)}
+  .book{min-height:clamp(420px,118vw,520px)}
+  .book-page{width:min(66vw,250px);height:min(380px,86vw)}
+  .book-page__body{padding:16px}
+  .book-page__body h3{font-size:22px}
+  .book__nav button{width:42px;height:42px}
+  .book__hint{font-size:8px}
+  .price-card{padding:20px}
+  .price-card .new{font-size:44px}
+  .gsap-ready #faq{height:100vh;height:100svh}
+  .faq-slide h3{font-size:clamp(24px,7vw,34px)}
+  .faq-slide p{font-size:14px;line-height:1.4}
+  .faq-slides{min-height:clamp(190px,34svh,240px)}
+  .planet-section{min-height:760px}
+  .planet-copy{padding-top:64px}
+  .planet-copy h2{font-size:clamp(38px,11vw,56px)}
+  .planet-copy p{font-size:14px}
+  .final{padding:70px 0}
+  .final h2{font-size:clamp(40px,11vw,64px)}
+  footer{gap:14px;text-align:center;justify-content:center}
+  .footer-social a{width:46px;height:46px}
+  .footer-social img{width:34px;height:34px}
+}
+@media(max-width:360px){
+  :root{--pad:14px}
+  .logo span{display:none}
+  .chapter__head h2{font-size:28px}
+  .hero h1{font-size:38px}
+  .facts b{font-size:23px}
+  .book-page{height:330px}
+  .section-index{right:3px}
+}
+/* планшеты и маленькие ноутбуки */
+@media(min-width:701px) and (max-width:1024px){
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .rail{grid-template-columns:repeat(2,1fr)}
+  .catalog{grid-template-columns:repeat(3,1fr)}
+  .problem-grid{gap:10px}
+  .problem-card{padding:20px}
+  .book-page{width:clamp(200px,27vw,290px);height:clamp(320px,40vw,420px)}
+  .planet-copy{width:min(62%,520px)}
+}
+/* широкие экраны */
+@media(min-width:1700px){
+  :root{--pad:clamp(56px,4.5vw,96px)}
+  .hero h1{font-size:clamp(120px,8vw,160px)}
+  .chapter__head h2{font-size:clamp(72px,5.2vw,96px)}
+  .book-page{width:340px;height:480px}
+}
+/* короткие экраны и альбомные телефоны */
+@media(max-height:700px) and (orientation:landscape){
+  .hero{height:calc(100svh + 18svh)}
+  .hero__stick{height:100svh}
+  .hero h1{font-size:clamp(32px,5.4vw,68px);margin:10px 0 16px}
+  .hero .lead{font-size:13px}
+  .facts{margin-top:16px}
+  section.chapter{padding:44px 0}
+  .book{min-height:380px}
+  .book-page{height:min(280px,58svh)}
+  .book__nav{bottom:14px}
+  .gsap-ready #faq{height:100vh;height:100svh;padding-block:12px}
+  .faq-slides{min-height:150px}
+  .faq-slide h3{font-size:clamp(20px,3.2vw,38px)}
+  .faq-slide p{font-size:13px}
+  .planet-section{min-height:640px}
+  .planet-copy{padding-top:44px}
+  .final{padding:50px 0}
+}
+/* сенсорные устройства: вертикальный свайп должен листать страницу */
+@media(pointer:coarse){
+  .planet-layer{touch-action:pan-y}
+  .rail-item:hover,.cat-card:hover,.problem-card:hover,.shelf-card:hover,.price-card:hover,.cell:hover,.preview:hover{transform:none}
+  .footer-social a:hover{transform:none}
+  .book-page.is-current:hover figure img{transform:none}
+  .book{cursor:default}
+}
+/* безопасные зоны iPhone */
+@supports(padding:env(safe-area-inset-left)){
+  @media(max-width:700px){
+    header .hin,.final.wrap,footer{padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right))}
+  }
+}
 </style>
 </head>
 <body data-section-color="blue">
@@ -838,7 +950,8 @@ nav.top a{transition:color .2s,--sweep .8s var(--ease)}
 'use strict';
 window.__site={mode:'2d',webgl:false};
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-window.__site.reduce=reduce;window.__site.smooth='native';
+var isCoarse=matchMedia('(pointer:coarse)').matches||matchMedia('(max-width:700px)').matches;
+window.__site.reduce=reduce;window.__site.coarse=isCoarse;window.__site.smooth='native';
 var libs={lenis:null,gsap:null,ST:null};
 var $=function(id){return document.getElementById(id)};
 var html=document.documentElement,body=document.body,progress=$('progress'),cursor=$('cursor'),hdr=$('hdr');
@@ -853,12 +966,14 @@ document.querySelectorAll('a,button,summary,.rail-item,.cat-card').forEach(funct
   el.addEventListener('pointerenter',function(){cursor.classList.add('big')});
   el.addEventListener('pointerleave',function(){cursor.classList.remove('big')})});
 
-/* 3D-tilt карточек: реальный наклон по курсору */
+/* 3D-tilt карточек: реальный наклон только там, где есть курсор */
+if(!isCoarse){
 [].forEach.call(document.querySelectorAll('.rail-item,.cat-card,.problem-card,.shelf-card,.price-card,.cell,.preview'),function(el){
   el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect();
     el.style.setProperty('--rx',((e.clientY-r.top)/r.height-.5)*-6+'deg');
     el.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*8+'deg')});
   el.addEventListener('pointerleave',function(){el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')})});
+}
 
 /* ---------- Shopify3D: магнитные подписи и кнопки ---------- */
 function splitMagText(el){
@@ -877,6 +992,7 @@ function splitMagText(el){
   el.textContent='';el.appendChild(frag)
 }
 [].forEach.call(document.querySelectorAll('.mag-text'),splitMagText);
+if(!isCoarse){
 [].forEach.call(document.querySelectorAll('.mag-text'),function(el){
   el.addEventListener('pointermove',function(e){
     var r=el.getBoundingClientRect();
@@ -894,6 +1010,7 @@ function splitMagText(el){
     el.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18).toFixed(2)+'px,'+((e.clientY-r.top-r.height/2)*.18).toFixed(2)+'px)'});
   el.addEventListener('pointerleave',function(){el.style.transform=''});
 });
+}
 
 /* ---------- Shopify3D: звук и частотные полосы для шейдера ---------- */
 var audio={ctx:null,analyser:null,gain:null,osc:null,lfo:null,data:null,on:false,bass:0,mid:0,treble:0};
@@ -1103,7 +1220,7 @@ function setupScrollAnimations(){
     faqPinST=ST.create({
       trigger:faqSection,
       start:'top top',
-      end:function(){return '+='+Math.round(innerHeight*4.2)},
+      end:function(){return '+='+Math.round(innerHeight*(innerWidth<700?3.4:4.2))},
       pin:true,
       pinSpacing:true,
       anticipatePin:1,
@@ -1261,6 +1378,8 @@ function init2D(){
 }
 function initWebGL(THREE,mods){
   window.__site.mode='webgl';window.__site.webgl=true;
+  var light=isCoarse||innerWidth<700;
+  window.__site.lightScene=light;
   var canvas=$('scene'),renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:false,alpha:true,powerPreference:'low-power'});
   renderer.setPixelRatio(1);renderer.setSize(innerWidth,innerHeight,false);
   var scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x05070f,.055);
@@ -1297,7 +1416,7 @@ function initWebGL(THREE,mods){
     var ring=new THREE.Mesh(new THREE.TorusGeometry(4+i*.55,.012,8,160),mat);
     ring.position.z=-i*4;ring.userData.spin=(i%2?1:-1)*.12;ringGroup.add(ring)}
   /* тоннель из частиц: 16 колец по 80 точек, один draw call (концепт zero3d) */
-  var RINGS=16,PER=80,PCOUNT=RINGS*PER;
+  var RINGS=light?10:16,PER=light?48:80,PCOUNT=RINGS*PER;
   var pgeo=new THREE.BufferGeometry(),
       ppos=new Float32Array(PCOUNT*3),pseed=new Float32Array(PCOUNT);
   for(var rr=0;rr<RINGS;rr++){
@@ -1338,11 +1457,13 @@ function initWebGL(THREE,mods){
       '}'].join('\n')});
   var points=new THREE.Points(pgeo,pmat);scene.add(points);
 
-  var composer=new mods[0].EffectComposer(renderer);
+  /* на телефонах рендерим напрямую: без bloom/DOF/grade — заметно легче */
+  var composer=light?null:new mods[0].EffectComposer(renderer),dof=null,grade=null;
+  if(!light){
   composer.addPass(new mods[1].RenderPass(scene,camera));
   composer.addPass(new mods[2].UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.85,.65,.2));
   /* фокусное размытие вокруг курсора: расфокус на периферии, резкость в точке (why.zero) */
-  var dof=new mods[3].ShaderPass({uniforms:{
+  dof=new mods[3].ShaderPass({uniforms:{
       tDiffuse:{value:null},uFocal:{value:new THREE.Vector2(.5,.5)},
       uRadius:{value:.40},uFalloff:{value:.55},uStrength:{value:0},uAspect:{value:innerWidth/innerHeight}},
     vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
@@ -1365,13 +1486,15 @@ function initWebGL(THREE,mods){
       '  gl_FragColor=c/wsum;',
       '}'].join('\n')});
   composer.addPass(dof);
-  var grade=new mods[3].ShaderPass({uniforms:{tDiffuse:{value:null},uAberration:{value:.0015},uTime:{value:0}},
+  grade=new mods[3].ShaderPass({uniforms:{tDiffuse:{value:null},uAberration:{value:.0015},uTime:{value:0}},
     vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
     fragmentShader:'uniform sampler2D tDiffuse;uniform float uAberration;uniform float uTime;varying vec2 vUv;float rand(vec2 c){return fract(sin(dot(c,vec2(12.9898,78.233)))*43758.5453);}void main(){vec2 d=vUv-0.5;float r=texture2D(tDiffuse,vUv+vec2(uAberration,0.0)).r;float g=texture2D(tDiffuse,vUv).g;float b=texture2D(tDiffuse,vUv-vec2(uAberration,0.0)).b;float vig=1.0-smoothstep(0.22,0.86,dot(d,d)*2.2);float grain=(rand(vUv+uTime)-0.5)*0.045;gl_FragColor=vec4(vec3(r,g,b)*vig+grain,1.0);}'});
   composer.addPass(grade);composer.addPass(new mods[4].OutputPass());
+  }
   var smooth=0,raf=0,clock=new THREE.Clock(),target=new THREE.Vector3(0,0,-8),camTarget=new THREE.Vector3();
-  var lastSceneFrame=-1e9,sceneStep=reduce?1000/24:1000/30;
-  function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight,false);composer.setSize(innerWidth,innerHeight);dof.uniforms.uAspect.value=innerWidth/innerHeight}
+  var lastSceneFrame=-1e9,sceneStep=light?1000/24:(reduce?1000/24:1000/30);
+  function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight,false);
+    if(composer)composer.setSize(innerWidth,innerHeight);if(dof)dof.uniforms.uAspect.value=innerWidth/innerHeight}
   addEventListener('resize',resize);
   function frame(now){raf=requestAnimationFrame(frame);
     if(!now)now=performance.now();
@@ -1387,16 +1510,19 @@ function initWebGL(THREE,mods){
     portalMat.uniforms.uTime.value=clock.getElapsedTime();
     pmat.uniforms.uTime.value=clock.getElapsedTime();
     points.rotation.z-=.0006;
-    dof.uniforms.uFocal.value.set(mx/innerWidth,1-my/innerHeight);
-    var want=.05+Math.min(.34,Math.abs(sceneState.velocity||0)/150);
-    dof.uniforms.uStrength.value+=(want-dof.uniforms.uStrength.value)*.07;
-    grade.uniforms.uTime.value=clock.getElapsedTime();grade.uniforms.uAberration.value=.0012+Math.min(.004,Math.abs(sceneState.scroll-smooth)*.05);
+    if(!light){
+      dof.uniforms.uFocal.value.set(mx/innerWidth,1-my/innerHeight);
+      var want=.05+Math.min(.34,Math.abs(sceneState.velocity||0)/150);
+      dof.uniforms.uStrength.value+=(want-dof.uniforms.uStrength.value)*.07;
+      grade.uniforms.uTime.value=clock.getElapsedTime();grade.uniforms.uAberration.value=.0012+Math.min(.004,Math.abs(sceneState.scroll-smooth)*.05);
+    }
     /* дальше по странице работают свои сцены — разгружаем общий фон */
-    if(sceneState.scroll<0.79)composer.render()}
+    if(sceneState.scroll<0.79){if(light)renderer.render(scene,camera);else composer.render()}}
   frame(performance.now());
   markSceneReady();
   /* адаптивное качество: начинаем в лёгком режиме и поднимаем dpr только если кадры успевают */
   (function watchQuality(){
+    if(light)return;
     var n=0,sum=0,prev=0,steps=0,pr=1,maxPr=Math.min(devicePixelRatio||1,1.25);
     (function loop(now){
       if(steps>=2)return;
@@ -1411,7 +1537,7 @@ function initWebGL(THREE,mods){
       requestAnimationFrame(loop);
     })(0);
   })();
-  addEventListener('pagehide',function(){cancelAnimationFrame(raf);scene.traverse(function(o){if(o.geometry)o.geometry.dispose();if(o.material){var ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(function(m){m.dispose()})}});composer.dispose();renderer.dispose()});
+  addEventListener('pagehide',function(){cancelAnimationFrame(raf);scene.traverse(function(o){if(o.geometry)o.geometry.dispose();if(o.material){var ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(function(m){m.dispose()})}});if(composer)composer.dispose();renderer.dispose()});
 }
 
 /* ============================================================
@@ -1425,10 +1551,18 @@ function initPlanetScene(){
     try{renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:false,powerPreference:'high-performance'})}
     catch(err){return}
     renderer.setPixelRatio(1);
-    var scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(42,1,.1,120);
-    camera.position.set(0,0,25);
+    var scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(42,1,.1,120),baseZ=25;
+    camera.position.set(0,0,baseZ);
     var globe=new THREE.Group();scene.add(globe);
-    function placeGlobe(){globe.position.x=innerWidth>900?3.6:(innerWidth>620?2.1:0)}
+    /* шар должен целиком влезать и в узкий телефон, и в широкий экран */
+    function placeGlobe(){
+      var r=canvas.getBoundingClientRect(),asp=Math.max(.2,r.width/Math.max(1,r.height));
+      var fov=asp<.85?62:42;
+      camera.fov=fov;
+      baseZ=Math.max(25,11/(Math.tan(fov*Math.PI/360)*Math.min(1,asp)));
+      camera.position.z=baseZ;camera.updateProjectionMatrix();
+      globe.position.x=innerWidth>900?3.6:(innerWidth>620?2.1:0)
+    }
     placeGlobe();
 
     var CONTINENTS=[
@@ -1457,8 +1591,9 @@ function initPlanetScene(){
     function pushPoint(lng,lat,r,color){
       var v=llVec(lng,lat,r);pos.push(v[0],v[1],v[2]);col.push(color[0],color[1],color[2])
     }
-    for(var lat=-58;lat<=84;lat+=2.1){
-      var step=2.1/Math.max(0.3,Math.cos(lat*Math.PI/180));
+    var latStep=isCoarse?3.4:2.1;
+    for(var lat=-58;lat<=84;lat+=latStep){
+      var step=latStep/Math.max(0.3,Math.cos(lat*Math.PI/180));
       for(var lng=-180;lng<=180;lng+=step){
         if(isLand(lng,lat)){
           if(Math.random()<0.97)pushPoint(lng,lat,10,Math.random()<0.2?[1,0.98,0.92]:[1,0.5+Math.random()*0.18,0.24])
@@ -1469,7 +1604,7 @@ function initPlanetScene(){
     pGeo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
     pGeo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
     var pMat=new THREE.ShaderMaterial({
-      uniforms:{uSize:{value:6.4}},vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+      uniforms:{uSize:{value:isCoarse?8.2:6.4}},vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
       vertexShader:[
         'attribute vec3 color;varying vec3 vColor;uniform float uSize;',
         'void main(){vColor=color;vec4 mv=modelViewMatrix*vec4(position,1.0);',
@@ -1533,7 +1668,7 @@ function initPlanetScene(){
       if(!dragging&&now-lastDrag>3000)targetY+=0.0314*dt;
       var sr=$('planet').getBoundingClientRect();
       var sp=1-Math.max(0,Math.min(1,(sr.top+innerHeight)/(innerHeight+sr.height)));
-      camera.position.z=25-sp*2.2;
+      camera.position.z=baseZ-sp*2.2;
       globe.rotation.y+=(targetY-globe.rotation.y)*0.08;
       globe.rotation.x+=(targetX-globe.rotation.x)*0.08;
       globe.rotation.z=sp*0.1;
