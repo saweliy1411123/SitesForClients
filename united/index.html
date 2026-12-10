@@ -53,12 +53,12 @@ body[data-section-color="black"]{--prev-color:#00632e;--next-color:#051daa}
 .chapter.light .num{color:#111}
 
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scrollbar-width:none;view-transition-name:none}
+html{scroll-behavior:smooth;scrollbar-width:none;view-transition-name:none;overflow-x:hidden;overscroll-behavior-x:none}
 html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
 html.locked,html.locked body{overflow:hidden;height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
   font:400 16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  -webkit-font-smoothing:antialiased;overflow-x:clip}
+  -webkit-font-smoothing:antialiased;overflow-x:clip;overscroll-behavior-x:none}
 a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 /* выделение отключено полностью: ни текст, ни картинки, ни элементы */
@@ -1263,7 +1263,7 @@ function faqProgress(){
 }
 function renderFaq(){
   if(!faqSlides.length)return;
-  var p=faqProgress(),n=faqSlides.length,cycle=1/n,show=.74;
+  var p=faqProgress(),n=faqSlides.length,cycle=1/n,show=isCoarse?.92:.74;
   faqSlides.forEach(function(s,i){
     var local=(p-i*cycle)/cycle;
     var on=local>=0&&local<show||(i===n-1&&p>=1-cycle);
@@ -1504,8 +1504,9 @@ function initWebGL(THREE,mods){
       dof.uniforms.uStrength.value+=(want-dof.uniforms.uStrength.value)*.07;
       grade.uniforms.uTime.value=clock.getElapsedTime();grade.uniforms.uAberration.value=.0012+Math.min(.004,Math.abs(sceneState.scroll-smooth)*.05);
     }
-    /* дальше по странице работают свои сцены — разгружаем общий фон */
-    if(sceneState.scroll<0.79){if(light)renderer.render(scene,camera);else composer.render()}}
+    /* на телефоне фон не должен пропадать; на десктопе разгружаем его в конце */
+    if(light)renderer.render(scene,camera);
+    else if(sceneState.scroll<0.79)composer.render() }
   frame(performance.now());
   markSceneReady();
   /* адаптивное качество: начинаем в лёгком режиме и поднимаем dpr только если кадры успевают */
@@ -1549,7 +1550,7 @@ function initPlanetScene(){
       camera.fov=fov;
       baseZ=Math.max(25,11/(Math.tan(fov*Math.PI/360)*Math.min(1,asp)));
       camera.position.z=baseZ;camera.updateProjectionMatrix();
-      globe.position.x=innerWidth>900?3.6:(innerWidth>620?2.1:0)
+      globe.position.x=isCoarse?0:(innerWidth>900?3.6:(innerWidth>620?2.1:0))
     }
     placeGlobe();
 
@@ -1631,15 +1632,19 @@ function initPlanetScene(){
       globe.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(28)),arcMat))
     });
 
-    var targetY=-0.6,targetX=0.18,dragging=false,lx=0,ly=0,lastDrag=0,active=true,raf=0,lastT=0;
+    var targetY=-0.6,targetX=0.18,dragging=false,dragBaseY=0,lx=0,ly=0,lastDrag=0,active=true,raf=0,lastT=0;
     if('IntersectionObserver' in window){
       active=false;var po=new IntersectionObserver(function(es){active=es[0].isIntersecting},{threshold:0.04});po.observe($('planet'))
     }
     layer.addEventListener('pointerdown',function(e){
-      dragging=true;lx=e.clientX;ly=e.clientY;try{layer.setPointerCapture(e.pointerId)}catch(err){};
+      dragging=true;dragBaseY=targetY;lx=e.clientX;ly=e.clientY;try{layer.setPointerCapture(e.pointerId)}catch(err){};
     });
     layer.addEventListener('pointermove',function(e){
-      if(!dragging)return;targetY+=(e.clientX-lx)*0.005;targetX=Math.max(-0.65,Math.min(0.65,targetX+(e.clientY-ly)*0.004));
+      if(!dragging)return;
+      if(e.cancelable&&Math.abs(e.clientX-lx)>Math.abs(e.clientY-ly))e.preventDefault();
+      /* шар можно крутить, но не уводить за пределы одного оборота от точки захвата */
+      targetY=Math.max(dragBaseY-6.5,Math.min(dragBaseY+6.5,targetY+(e.clientX-lx)*0.005));
+      targetX=Math.max(-0.65,Math.min(0.65,targetX+(e.clientY-ly)*0.004));
       lx=e.clientX;ly=e.clientY;lastDrag=performance.now()
     });
     function endDrag(){if(dragging){dragging=false;lastDrag=performance.now()}}
