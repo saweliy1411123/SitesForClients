@@ -687,9 +687,16 @@ h1,h2,h3,p,li{overflow-wrap:break-word}
 /* декоративные картинки не должны расширять страницу на узких экранах */
 @media(max-width:760px){.section-art{display:none}}
 
+/* явные боковые отступы на телефоне: контент не должен прилипать к краям */
+@media(max-width:700px){
+  :root{--pad:clamp(18px,5vw,24px)}
+  .wrap,.hero__inner{width:100%;max-width:none;padding-inline:var(--pad)}
+  section.final.wrap{padding-inline:var(--pad)}
+}
+
 /* телефоны */
 @media(max-width:520px){
-  :root{--pad:clamp(14px,4.4vw,20px);--r:18px}
+  :root{--pad:clamp(18px,5vw,24px);--r:18px}
   .hin{height:58px;gap:8px}
   .logo{padding:7px 11px;font-size:13px}
   .logo i{width:18px;height:18px;border-radius:6px}
@@ -734,7 +741,7 @@ h1,h2,h3,p,li{overflow-wrap:break-word}
   .footer-social img{width:40px;height:40px}
 }
 @media(max-width:360px){
-  :root{--pad:14px}
+  :root{--pad:18px}
   .logo span{display:none}
   .chapter__head h2{font-size:28px}
   .hero h1{font-size:38px}
