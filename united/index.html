@@ -58,7 +58,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
 html.locked,html.locked body{overflow:hidden;height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
   font:400 16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+  -webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 /* выделение отключено полностью: ни текст, ни картинки, ни элементы */
@@ -364,9 +364,10 @@ section.chapter{padding:clamp(72px,10vh,130px) 0;background:var(--section-bg);tr
 .price-card{padding:26px;border-radius:var(--r);border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08)}
 .price-card .old{text-decoration:line-through;opacity:.5}
 .price-card .new{font-size:clamp(48px,6vw,76px);line-height:1;letter-spacing:-.06em;font-weight:700;margin:8px 0}
-/* вопросы сменяются один за другим, с паузой между ними */
-.gsap-ready #faq{height:100vh;min-height:0;display:flex;align-items:center;padding-block:clamp(20px,4vh,48px)}
-.gsap-ready #faq .wrap{width:100%}
+/* вопросы сменяются один за другим: sticky работает и без GSAP */
+#faq{height:520vh;height:520svh;padding-block:0;position:relative}
+#faq>.wrap{position:sticky;top:0;height:100vh;height:100svh;width:100%;padding-top:76px;
+  display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3vh,36px)}
 .faq-stage{position:relative;display:grid;place-items:center;gap:clamp(22px,4vh,46px);padding-block:10px;text-align:center}
 .faq-slides{position:relative;width:100%;max-width:900px;min-height:clamp(220px,34vh,320px)}
 .faq-slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -713,7 +714,8 @@ h1,h2,h3,p,li{overflow-wrap:break-word}
   .book__hint{font-size:8px}
   .price-card{padding:20px}
   .price-card .new{font-size:44px}
-  .gsap-ready #faq{height:100vh;height:100svh}
+  #faq{height:440vh;height:440svh}
+  #faq>.wrap{padding-top:58px}
   .faq-slide h3{font-size:clamp(24px,7vw,34px)}
   .faq-slide p{font-size:14px;line-height:1.4}
   .faq-slides{min-height:clamp(190px,34svh,240px)}
@@ -764,7 +766,8 @@ h1,h2,h3,p,li{overflow-wrap:break-word}
   .book{min-height:380px}
   .book-page{height:min(280px,58svh)}
   .book__nav{bottom:14px}
-  .gsap-ready #faq{height:100vh;height:100svh;padding-block:12px}
+  #faq{height:380vh;height:380svh}
+  #faq>.wrap{padding-top:52px}
   .faq-slides{min-height:150px}
   .faq-slide h3{font-size:clamp(20px,3.2vw,38px)}
   .faq-slide p{font-size:13px}
@@ -1215,23 +1218,8 @@ function setupScrollAnimations(){
   [].forEach.call(document.querySelectorAll('.chapter__head h2'),function(el){
     g.fromTo(el,{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0 0 0% 0)',duration:1.1,ease:'power4.out',
       scrollTrigger:{trigger:el,start:'top 88%'}})});
-  /* FAQ держим на месте, пока не появятся все вопросы */
-  if(faqSection&&!reduce){
-    faqPinST=ST.create({
-      trigger:faqSection,
-      start:'top top',
-      end:function(){return '+='+Math.round(innerHeight*(innerWidth<700?3.4:4.2))},
-      pin:true,
-      pinSpacing:true,
-      anticipatePin:1,
-      invalidateOnRefresh:true,
-      onUpdate:function(self){faqPinProgress=self.progress;renderFaq()},
-      onRefresh:function(self){faqPinProgress=self.progress;renderFaq()},
-      onLeave:function(){faqPinProgress=1;renderFaq()},
-      onLeaveBack:function(){faqPinProgress=0;renderFaq()}
-    });
-    renderFaq();
-  }
+  /* FAQ закреплён через CSS sticky — не зависит от загрузки GSAP */
+  renderFaq();
 }
 
 /* Якоря: Lenis должен пересчитать limit после снятия блокировки прелоадера. */
@@ -1270,8 +1258,8 @@ var faqPinProgress=null,faqPinST=null,faqVisible=false;
 function faqProgress(){
   if(faqPinProgress!==null)return faqPinProgress;
   if(!faqSection)return 0;
-  var r=faqSection.getBoundingClientRect();
-  return 1-Math.max(0,Math.min(1,(r.top+innerHeight)/(innerHeight+r.height)));
+  var r=faqSection.getBoundingClientRect(),span=Math.max(1,r.height-innerHeight);
+  return Math.max(0,Math.min(1,-r.top/span));
 }
 function renderFaq(){
   if(!faqSlides.length)return;
@@ -1291,7 +1279,7 @@ function renderFaq(){
 if('IntersectionObserver' in window&&faqSection){
   new IntersectionObserver(function(es){faqVisible=es[0].isIntersecting;if(faqVisible)renderFaq()},{threshold:.05}).observe(faqSection)
 }
-addEventListener('scroll',function(){if(faqVisible)renderFaq()},{passive:true});
+addEventListener('scroll',renderFaq,{passive:true});
 addEventListener('resize',renderFaq,{passive:true});
 renderFaq();
 
