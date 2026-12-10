@@ -724,8 +724,8 @@ h1,h2,h3,p,li{overflow-wrap:break-word}
   .final{padding:70px 0}
   .final h2{font-size:clamp(40px,11vw,64px)}
   footer{gap:14px;text-align:center;justify-content:center}
-  .footer-social a{width:46px;height:46px}
-  .footer-social img{width:34px;height:34px}
+  .footer-social a{width:52px;height:52px}
+  .footer-social img{width:40px;height:40px}
 }
 @media(max-width:360px){
   :root{--pad:14px}
@@ -783,7 +783,7 @@ h1,h2,h3,p,li{overflow-wrap:break-word}
 /* безопасные зоны iPhone */
 @supports(padding:env(safe-area-inset-left)){
   @media(max-width:700px){
-    header .hin,.final.wrap,footer{padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right))}
+    header .hin,body .final.wrap,footer{padding-left:max(var(--pad),env(safe-area-inset-left));padding-right:max(var(--pad),env(safe-area-inset-right))}
   }
 }
 </style>
