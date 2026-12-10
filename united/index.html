@@ -366,7 +366,7 @@ section.chapter{padding:clamp(72px,10vh,130px) 0;background:var(--section-bg);tr
 .price-card .new{font-size:clamp(48px,6vw,76px);line-height:1;letter-spacing:-.06em;font-weight:700;margin:8px 0}
 /* вопросы сменяются один за другим: sticky работает и без GSAP */
 #faq{height:520vh;height:520svh;padding-block:0;position:relative}
-#faq>.wrap{position:sticky;top:0;height:100vh;height:100svh;width:100%;padding-top:76px;
+#faq>.wrap{position:sticky;top:0;height:100vh;height:100svh;width:100%;padding-top:76px;padding-inline:var(--pad);
   display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3vh,36px)}
 .faq-stage{position:relative;display:grid;place-items:center;gap:clamp(22px,4vh,46px);padding-block:10px;text-align:center}
 .faq-slides{position:relative;width:100%;max-width:900px;min-height:clamp(220px,34vh,320px)}
@@ -555,6 +555,7 @@ nav.top a{transition:color .2s,--sweep .8s var(--ease)}
    SHOPIFY3D PORT — magnetic UI и интерактивная планета
    ============================================================ */
 .magnetic{will-change:transform;transition:transform .35s cubic-bezier(.2,.8,.2,1)!important}
+.mag-word{white-space:nowrap}
 .mag-char{display:inline-block;line-height:inherit;vertical-align:baseline;will-change:transform;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
 
 .planet-section{--acc2:#ff7038;position:relative;min-height:clamp(760px,150vh,1400px);display:flex;align-items:center;overflow:hidden;isolation:isolate;background:#05070f}
@@ -569,7 +570,7 @@ nav.top a{transition:color .2s,--sweep .8s var(--ease)}
 .planet-copy p{max-width:44ch;font-size:clamp(15px,1.6vw,19px);color:rgba(255,255,255,.78)}
 @media(max-width:760px){
   .planet-section{min-height:900px}
-  .planet-copy{align-self:flex-start;padding-top:90px;width:100%}
+  .planet-copy{align-self:flex-start;padding-top:90px;padding-inline:var(--pad);width:100%}
 }
 
 /* ============================================================
@@ -682,6 +683,9 @@ nav.top a{transition:color .2s,--sweep .8s var(--ease)}
 html,body{max-width:100%}
 img,video,canvas,svg{max-width:100%}
 h1,h2,h3,p,li{overflow-wrap:break-word}
+
+/* декоративные картинки не должны расширять страницу на узких экранах */
+@media(max-width:760px){.section-art{display:none}}
 
 /* телефоны */
 @media(max-width:520px){
@@ -983,9 +987,15 @@ function splitMagText(el){
   function walk(node,parent){
     [].slice.call(node.childNodes).forEach(function(n){
       if(n.nodeType===3){
-        (n.nodeValue||'').split('').forEach(function(ch){
-          if(ch===' '){parent.appendChild(document.createTextNode(' '));return}
-          var s=document.createElement('span');s.className='mag-char';s.textContent=ch;parent.appendChild(s)});
+        (n.nodeValue||'').split(/(\s+)/).forEach(function(part){
+          if(!part)return;
+          if(/^\s+$/.test(part)){parent.appendChild(document.createTextNode(part));return}
+          /* слово — неразрывный блок: буквы не должны рваться посреди слова */
+          var w=document.createElement('span');w.className='mag-word';
+          part.split('').forEach(function(ch){
+            var s=document.createElement('span');s.className='mag-char';s.textContent=ch;w.appendChild(s)});
+          parent.appendChild(w)
+        });
       }else if(n.nodeType===1){
         var clone=n.cloneNode(false);walk(n,clone);parent.appendChild(clone);
       }else parent.appendChild(n.cloneNode(true))
